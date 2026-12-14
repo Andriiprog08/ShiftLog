@@ -31,7 +31,7 @@
 		<ApplicationTitle>ShiftLog</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.shiftlog</ApplicationId>
+		<ApplicationId>com.andrii.shiftlog</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
