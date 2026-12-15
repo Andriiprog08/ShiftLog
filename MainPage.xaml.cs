@@ -1,5 +1,6 @@
 ﻿using System.Data;
 using System.Globalization;
+using Android.Text.Format;
 namespace ShiftLog;
 
 public partial class MainPage : ContentPage
@@ -24,8 +25,17 @@ public partial class MainPage : ContentPage
 		//convert secondText to date end
 		if (!DateTime.TryParseExact(secondText, "dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime end))
 		{
-			await DisplayAlertAsync("Error", "Wrong start date", "OK");
+			await DisplayAlertAsync("Error", "Wrong end date", "OK");
 			return;
 		}
+		//chek date
+		if (end <= start)
+		{
+			await DisplayAlertAsync("Error", "Wrong date", "OK");
+			return;
+		}
+
+		TimeSpan length = end - start;
+		totalHours.Text = length.TotalHours.ToString("F2");
 	}
 }
