@@ -1,13 +1,20 @@
-﻿using System.Data;
+﻿using System.Collections.ObjectModel;
 using System.Globalization;
-using Android.Text.Format;
 namespace ShiftLog;
 
 public partial class MainPage : ContentPage
 {
+	private double total = 0;
+	/// <summary>
+	/// private because only this page uses it
+	/// ObservableCollection<Shift> is a list of shifts that tells the screen when something is added.
+	/// = new(); creates the empty list right away.
+	/// </summary>
+	private ObservableCollection<Shift> myList = new();
 	public MainPage()
 	{
 		InitializeComponent();
+		listDays.ItemsSource = myList;
 	}
 
 	private async void OnAddClicked(object? sender, EventArgs e)
@@ -36,6 +43,11 @@ public partial class MainPage : ContentPage
 		}
 
 		TimeSpan length = end - start;
-		totalHours.Text = length.TotalHours.ToString("F2");
+
+		//create a new Shift
+		myList.Add(new Shift { Start = start, End = end, Length = length });
+
+		total += length.TotalHours;
+		totalHours.Text = total.ToString("F2");
 	}
 }
